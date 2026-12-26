@@ -18,7 +18,7 @@ export function Services() {
             <h3>{s.title}</h3>
             <p>{s.text}</p>
             <p className="proof">Shown in: {s.proof}</p>
-            <p className="price">{s.price || "Fixed price after a short written brief"}</p>
+            <p className="price">{s.price || "Priced per project. Tell me what you need and I'll send you a quote"}</p>
           </li>
         ))}
       </ol>
@@ -26,7 +26,7 @@ export function Services() {
         <h3 className="sub">How it works</h3>
         <ol>
           <li><span className="mono">01</span> Tell me what you need by WhatsApp or email. No call needed.</li>
-          <li><span className="mono">02</span> I reply with a fixed price and a delivery date in writing.</li>
+          <li><span className="mono">02</span> I reply with a price and a delivery date in writing.</li>
           <li><span className="mono">03</span> Half upfront, the rest when you are happy. I can be paid in naira or USDT.</li>
         </ol>
         <a className="how-cta" href="#contact">Start a project</a>

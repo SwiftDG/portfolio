@@ -89,15 +89,39 @@ export default function Chat() {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
   }, [messages, open]);
 
-  const ask = (question, entry) => {
-    const reply = entry || match(question);
-    setMessages((m) => [...m, { from: "you", text: question }, { from: "bot", text: reply.answer, links: reply.links }]);
+  const [busy, setBusy] = useState(false);
+
+  // Quick questions use the scripted answers. Typed questions go to the AI model,
+  // and fall back to keyword matching if it is unavailable.
+  const ask = async (question, entry) => {
+    if (entry) {
+      setMessages((m) => [...m, { from: "you", text: question }, { from: "bot", text: entry.answer, links: entry.links }]);
+      return;
+    }
+    const history = [...messages, { from: "you", text: question }];
+    setMessages(history);
+    setBusy(true);
+    try {
+      const r = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history.map(({ from, text }) => ({ from, text })) }),
+      });
+      if (!r.ok) throw new Error(String(r.status));
+      const { answer } = await r.json();
+      setMessages((m) => [...m, { from: "bot", text: answer }]);
+    } catch {
+      const reply = match(question);
+      setMessages((m) => [...m, { from: "bot", text: reply.answer, links: reply.links }]);
+    } finally {
+      setBusy(false);
+    }
   };
 
   const submit = (event) => {
     event.preventDefault();
     const q = text.trim();
-    if (!q) return;
+    if (!q || busy) return;
     setText("");
     ask(q);
   };
@@ -105,11 +129,11 @@ export default function Chat() {
   return (
     <div className={`chat${open ? " is-open" : ""}`}>
       {open && (
-        <section ref={panel} className="chat-panel" role="dialog" aria-label="Scripted assistant">
+        <section ref={panel} className="chat-panel" role="dialog" aria-label="Site assistant">
           <header>
             <div>
               <strong>Ask about David</strong>
-              <p>Scripted assistant. No AI model, only answers from the CV and projects.</p>
+              <p>Answers from David's CV and projects. It can make mistakes, so check anything important with him.</p>
             </div>
             <button type="button" className="chat-close" onClick={() => { setOpen(false); launcher.current?.focus(); }} aria-label="Close chat"><X /></button>
           </header>
@@ -127,6 +151,7 @@ export default function Chat() {
                 )}
               </div>
             ))}
+            {busy && <p className="msg bot" aria-label="Writing a reply">Thinking</p>}
           </div>
           <div className="chips">
             {knowledge.chips.map((c) => (
