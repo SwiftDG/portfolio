@@ -128,7 +128,7 @@ export const services = [
     title: "Web apps",
     text: "Sign-ups, logins, databases and dashboards. I build the screens people click and, where needed, the backend behind them.",
     proof: "Swift, Resonance, Vouch",
-    price: "Fixed price after a short written brief",
+    price: "Priced per project. Tell me what you need and I'll send you a quote",
   },
   {
     title: "AI features",
