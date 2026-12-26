@@ -122,11 +122,13 @@ export const services = [
     title: "Websites",
     text: "Clean, fast sites for businesses, churches and products. Built in React, easy to read on a phone, with a clear next step for visitors.",
     proof: "Pepper Table, Commonwell Church, NexStore, Vouch",
+    price: "Fix-ups from $40, one-page sites from $150",
   },
   {
     title: "Web apps",
     text: "Sign-ups, logins, databases and dashboards. I build the screens people click and, where needed, the backend behind them.",
     proof: "Swift, Resonance, Vouch",
+    price: "Fixed price after a short written brief",
   },
   {
     title: "AI features",
